@@ -153,9 +153,6 @@ public class OrgzlyTest {
 
         /* Log major events. */
         AppPreferences.logMajorEvents(context, true);
-
-        /* Historical: Enable query button in ActionBar */
-        AppPreferences.showSearchAction(context, true);
     }
 
     /**

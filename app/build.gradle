@@ -13,7 +13,7 @@ android {
     defaultConfig {
         minSdkVersion 23
         targetSdkVersion 36
-        versionCode 299
+        versionCode 300
         versionName "1.26.0"
         applicationId = "com.orgzlyrevived.kc"
         resValue "string", "application_id", "com.orgzlyrevived.kc"
