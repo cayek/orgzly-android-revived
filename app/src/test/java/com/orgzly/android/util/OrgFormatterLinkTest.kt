@@ -74,6 +74,10 @@ class OrgFormatterLinkTest(private val param: Parameter) : OrgFormatterTest() {
                 Parameter("mailto:a@b.com", "mailto:a@b.com", listOf(Span(0, 14, UrlLinkSpan::class.java))),
                 Parameter("[[mailto:a@b.com]]", "mailto:a@b.com", listOf(Span(0, 14, UrlLinkSpan::class.java))),
 
+                Parameter("obsidian://open?vault=v&file=dir%2Fnote", "obsidian://open?vault=v&file=dir%2Fnote", listOf(Span(0, 39, UrlLinkSpan::class.java))),
+                Parameter("[[obsidian://open?vault=v&file=dir%2Fnote]]", "obsidian://open?vault=v&file=dir%2Fnote", listOf(Span(0, 39, UrlLinkSpan::class.java))),
+                Parameter("[[obsidian://open?vault=v&file=dir%2Fnote][name]]", "name", listOf(Span(0, 4, UrlLinkSpan::class.java))),
+
                 Parameter("[[id:123][[a] b]]", "[a] b", listOf(Span(0, 5, IdLinkSpan::class.java))),
                 Parameter("[[id:123][[a] b]] [[./456][[c] d]]", "[a] b [c] d", listOf(Span(0, 5, IdLinkSpan::class.java), Span(6, 11, FileOrNotLinkSpan::class.java))),
 
