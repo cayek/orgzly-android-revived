@@ -474,7 +474,7 @@ public class MiscTest extends OrgzlyTest {
             onView(withId(R.id.drawer_layout)).perform(open());
             SystemClock.sleep(500);
             onView(withText("Scheduled")).perform(click());
-            composeFragmentTest(activity, false);
+            fragmentTest(activity, true, withId(R.id.fragment_query_search_view_flipper));
             pressBack();
             closeSoftKeyboard();
             pressBack();
@@ -482,7 +482,7 @@ public class MiscTest extends OrgzlyTest {
 
             // Agenda
             searchForTextCloseKeyboard("t.tag3 ad.3");
-            composeFragmentTest(activity, false);
+            fragmentTest(activity, true, withId(R.id.fragment_query_agenda_view_flipper));
         }
     }
 
