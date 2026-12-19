@@ -497,4 +497,6 @@
     <string name="logs">Logs</string>
     <string name="share">Share</string>
     <string name="refresh_data">Refresh</string>
+    <string name="search_does_not_exist_anymore">이 검색 조건은 더 이상 사용할 수 없습니다.</string>
+    <string name="filter_name_already_exists">이미 존재 하는 같은 이름으로 검색</string>
 </resources>

@@ -620,4 +620,6 @@
     <string name="in_note_content">Įrašo turinyje</string>
     <string name="in_note_heading">Įrašo antraštėje</string>
     <string name="placement_of_shared_text">Vieta bendrojo grynojo teksto</string>
+    <string name="search_does_not_exist_anymore">Ši paieška nebeegzistuoja.</string>
+    <string name="filter_name_already_exists">Paieška su tokiu pavadinimu jau egzistuoja</string>
 </resources>

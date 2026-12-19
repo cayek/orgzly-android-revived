@@ -529,4 +529,6 @@
     <string name="logs">Dzienniki</string>
     <string name="share">Udostępnij</string>
     <string name="refresh_data">Odśwież</string>
+    <string name="search_does_not_exist_anymore">Nie ma już tego wyszukiwania.</string>
+    <string name="filter_name_already_exists">Wyszukiwanie o tej nazwie już istnieje</string>
 </resources>

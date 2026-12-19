@@ -573,13 +573,6 @@
     <string name="imported_json_is_missing_mandatory_fields">Il JSON importato manca dei campi obbligatori.</string>
     <string name="note_has_no_content">La nota non ha contenuto.</string>
     <string name="is_active_label">Attivo</string>
-    <string name="search_filter_show_as_agenda">Mostra come agenda</string>
-    <string name="search_filter_default_sort_order">Predefinito</string>
-    <string name="search_filter_title_sort_order">Titolo</string>
-    <plurals name="search_filter_agenda_days">
-        <item quantity="one">%1$d giorno</item>
-        <item quantity="many">%1$d giorni</item>
-    </plurals>
     <string name="content_description_back_button">Torna indietro</string>
     <string name="content_description_sort_order_ascending">Ordine ascendente</string>
     <string name="content_description_sort_order_descending">Ordine discendente</string>
@@ -618,17 +611,11 @@
     <string name="in_note_content">Nel contenuto della nota</string>
     <string name="create_org_links_from_shared_links">Crea collegamenti org da quelli condivisi</string>
     <string name="book_names_cannot_contain">I nomi dei taccuini non possono contenere \"../\"</string>
-    <string name="query_filter_search">Perfeziona la ricerca</string>
-    <string name="search_filter_exclude_done">Escludi le cose fatte (DONE)</string>
-    <string name="search_filter_book_sort_order">Taccuino</string>
-    <string name="search_filter_scheduled_sort_order">Data programmata</string>
-    <string name="search_filter_deadline_sort_order">Data ultima</string>
     <string name="external_files_access_is_no_longer_allowed">L\'accesso ai file esterni non è più permesso.</string>
     <string name="git_clone_error_public_external_storage">Questo percorso non è ammesso da Android 11+. Al suo posto usa la memoria dell\'apparato, ad es. %1$s</string>
     <string name="pref_title_on_suspend_sync">App sospesa</string>
     <string name="ssh_key_locked_and_no_activity">Errore: la chiave SSH può essere sbloccata solo da un\'attività</string>
     <string name="in_note_heading">Nell\'intestazione della nota</string>
-    <string name="search_filter_unable_to_switch_to_simple">La query non può essere modificata con un editor semplice</string>
     <string name="capture_templates_summary">Definisci i modelli per catturare velocemente le note</string>
     <string name="no_capture_templates">Nessun modello di cattura</string>
     <string name="capture_template">Modello di cattura</string>
@@ -652,4 +639,6 @@
     <string name="capture_template_target_book_not_found">Taccuino \"%1$s\" non trovato, usando il predefinito</string>
     <string name="template_notebook_required">Seleziona un taccuino</string>
     <string name="popup_menu_buttons">Bottoni popup</string>
+    <string name="search_does_not_exist_anymore">Questa ricerca non esiste più.</string>
+    <string name="filter_name_already_exists">Cerca con lo stesso nome che esiste già</string>
 </resources>

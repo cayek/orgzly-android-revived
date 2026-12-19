@@ -496,4 +496,6 @@
     <string name="logs">記錄日誌</string>
     <string name="share">分享</string>
     <string name="refresh_data">重新整理</string>
+    <string name="search_does_not_exist_anymore">這個搜尋已不存在</string>
+    <string name="filter_name_already_exists">已存在相同的搜尋名稱</string>
 </resources>

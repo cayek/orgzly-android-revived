@@ -507,4 +507,6 @@
     <string name="logs">Logboeken</string>
     <string name="share">Delen</string>
     <string name="refresh_data">Ververs</string>
+    <string name="search_does_not_exist_anymore">Deze zoekopdracht bestaat niet meer.</string>
+    <string name="filter_name_already_exists">Zoekopdracht met dezelfde naam bestaat al</string>
 </resources>

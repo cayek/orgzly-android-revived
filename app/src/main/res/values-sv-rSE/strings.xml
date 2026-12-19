@@ -611,39 +611,11 @@
     <string name="is_active_label">Aktiv</string>
     <string name="git_clone_error_public_external_storage">Denna sökväg stöds inte på Android 11+. Använd appens lagring istället, t ex %1$s</string>
     <string name="file_tags">Taggar</string>
-    <string name="default_to_advanced_query">Redigera sökningar i avancerat läge som standard</string>
-    <string name="search_filter_exclude_done">Dölj klarmarkerade anteckningar</string>
-    <string name="search_filter_show_as_agenda">Visa som agenda</string>
-    <string name="search_filter_default_sort_order">Standard</string>
-    <string name="search_filter_book_sort_order">Anteckningsbokens namn</string>
-    <string name="search_filter_title_sort_order">Rubrik</string>
-    <string name="search_filter_scheduled_sort_order">Schemaläggningsdatum</string>
-    <string name="search_filter_deadline_sort_order">Deadline-datum</string>
-    <string name="search_filter_event_sort_order">Datum för händelse</string>
-    <string name="search_filter_closed_sort_order">Datum för klarmarkering</string>
-    <string name="search_filter_created_sort_order">Datum för skapande</string>
-    <string name="search_filter_priority_sort_order">Prioritet</string>
-    <string name="search_filter_state_sort_order">Status</string>
-    <string name="search_filter_state_none">Ingen</string>
-    <string name="search_filter_date_today">Idag</string>
-    <string name="search_filter_date_tomorrow">Imorgon</string>
-    <string name="search_filter_date_future">I framtiden</string>
-    <string name="search_filter_date_past">I det förflutna</string>
-    <string name="search_filter_date_this_week">Den här veckan</string>
-    <string name="search_filter_date_this_month">Den här månaden</string>
-    <string name="search_filter_unable_to_switch_to_simple">Frågan kan inte redigeras i den enkla sökvyn</string>
-    <string name="search_filter_swap_to_simple">Växla till enkel sökning</string>
-    <string name="search_filter_swap_to_advanced">Växla till avancerad sökning</string>
-    <plurals name="search_filter_agenda_days">
-        <item quantity="one">%1$d dag</item>
-        <item quantity="other">%1$d dagar</item>
-    </plurals>
     <string name="content_description_back_button">Navigera tillbaka</string>
     <string name="content_description_sort_order_ascending">Sortera stigande</string>
     <string name="content_description_sort_order_descending">Sortera fallande</string>
     <string name="content_description_subtract">Minska</string>
     <string name="content_description_add">Öka</string>
-    <string name="query_filter_search">Justera sökningen</string>
     <string name="none">Ingen</string>
     <string name="share_note">Dela anteckning</string>
     <string name="share_title">Dela rubriken</string>
@@ -678,4 +650,6 @@
     <string name="template_name">Namn</string>
     <string name="template_tokens_hint" formatted="false">Variabler: %t/%T (datum/tid, aktiv) %u/%U (datum/tid, inaktiv) %c (urklipp)</string>
     <string name="template_select_this_headline">Välj denna rubrik</string>
+    <string name="search_does_not_exist_anymore">Denna sökning finns inte längre.</string>
+    <string name="filter_name_already_exists">Det finns redan en sökning med samma namn</string>
 </resources>

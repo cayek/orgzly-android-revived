@@ -242,11 +242,6 @@ class BooksFragment : CommonFragment(), DrawerItem, OnViewHolderClickListener<Bo
                 menu.clear()
                 inflateMenu(R.menu.books_actions)
                 menu.findItem(R.id.search_view).isVisible = AppPreferences.showSearchAction(requireContext())
-                menu.findItem(R.id.search_button).setOnMenuItemClickListener {
-                    DisplayManager.displayEnterSearch(requireActivity().supportFragmentManager)
-                    true
-                }
-
                 setNavigationIcon(R.drawable.ic_menu)
 
                 setNavigationOnClickListener {

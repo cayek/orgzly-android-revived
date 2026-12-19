@@ -622,4 +622,6 @@
     <string name="sync_status_no_link_and_previous_error">دفتر الملاحظات لا يحتوي على رابط مستودع</string>
     <string name="import_settings">استيراد إعدادات التطبيق</string>
     <string name="error">خطأ</string>
+    <string name="search_does_not_exist_anymore">هذا البحث لم يعد موجودًا.</string>
+    <string name="filter_name_already_exists">بحث بنفس الاسم موجود بالفعل</string>
 </resources>

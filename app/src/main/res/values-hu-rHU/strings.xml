@@ -507,4 +507,6 @@
     <string name="logs">Naplók</string>
     <string name="share">Megosztás</string>
     <string name="refresh_data">Adatok frissítése</string>
+    <string name="search_does_not_exist_anymore">Ilyen keresés már nem létezik.</string>
+    <string name="filter_name_already_exists">Ugyenezzel a névvel már van keresés</string>
 </resources>

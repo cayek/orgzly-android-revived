@@ -619,4 +619,6 @@
     <string name="orgzlyignore_file">Fichier indiquant les éléments à ignorer</string>
     <string name="orgzlyignore_file_desc">Chemin du fichier indiquant les éléments à ne pas synchroniser, par rapport à la racine du dépôt.</string>
     <string name="create_org_links_from_shared_links">Créer des liens org à partir de liens partagés</string>
+    <string name="search_does_not_exist_anymore">Cette recherche n’existe plus.</string>
+    <string name="filter_name_already_exists">Une recherche avec le même nom existe déjà</string>
 </resources>

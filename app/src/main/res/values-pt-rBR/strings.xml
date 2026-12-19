@@ -569,4 +569,6 @@
     <string name="moving_between_subdirectories_requires_api_24">Renomear o caderno para um subdiretório diferente requer Android 7 ou superior</string>
     <string name="subfolder_support_disabled">O suporte para subpastas está desabilitado</string>
     <string name="insert_timestamp">Inserir carimbo de data/hora</string>
+    <string name="search_does_not_exist_anymore">Esta busca não existe mais.</string>
+    <string name="filter_name_already_exists">Já existe uma pesquisa com o mesmo nome</string>
 </resources>

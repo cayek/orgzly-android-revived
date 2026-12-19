@@ -523,4 +523,6 @@
     <string name="enable_repo_subfolders_preferences_summary">Lee y escribe en subcarpetas</string>
     <string name="git_sync_error_failed_set_marker_branch">No se pudo actualizar la marker branch</string>
     <string name="ssh_keygen_preference_summary">Generación de una pareja de claves para la sincronización de un repositorio de Git</string>
+    <string name="search_does_not_exist_anymore">Esta busqueda ya no existe.</string>
+    <string name="filter_name_already_exists">Ya existe una búsqueda con el mismo nombre</string>
 </resources>

@@ -529,4 +529,6 @@
     <string name="logs">Журнали</string>
     <string name="share">Поділитися</string>
     <string name="refresh_data">Оновити</string>
+    <string name="search_does_not_exist_anymore">Такий пошуковий запит уже не існує.</string>
+    <string name="filter_name_already_exists">Пошук із такою назвою вже існує</string>
 </resources>

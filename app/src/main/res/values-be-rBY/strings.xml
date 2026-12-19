@@ -588,4 +588,6 @@
     <string name="moving_between_subdirectories_requires_api_24">Зьмена назвы нататніка на іншы ўкладзены каталёг патрабуе Android 7 або вышэй</string>
     <string name="subfolder_support_disabled">Падтрымка ўкладзеных тэчак адключаная</string>
     <string name="widen_view">Пашыраны выгляд</string>
+    <string name="search_does_not_exist_anymore">Такі пошукавы запыт ужо не існуе.</string>
+    <string name="filter_name_already_exists">Пошук з такою назваю ўжо існуе</string>
 </resources>

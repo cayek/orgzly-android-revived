@@ -176,7 +176,6 @@ public class MainActivity extends CommonActivity
             long bookId = getIntent().getLongExtra(AppIntent.EXTRA_BOOK_ID, 0L);
             long noteId = getIntent().getLongExtra(AppIntent.EXTRA_NOTE_ID, 0L);
             String queryString = getIntent().getStringExtra(AppIntent.EXTRA_QUERY_STRING);
-            boolean isRawQuery = getIntent().getBooleanExtra(AppIntent.EXTRA_IS_RAW_QUERY, false);
 
             if (BuildConfig.LOG_DEBUG) LogUtils.d(TAG, bookId, noteId, queryString);
 
@@ -193,7 +192,6 @@ public class MainActivity extends CommonActivity
                         getSupportFragmentManager(),
                         queryString,
                         null,
-                        isRawQuery,
                         true
                 );
 
@@ -244,7 +242,7 @@ public class MainActivity extends CommonActivity
 
             @Override
             public void onQuery(@NonNull String query) {
-                viewModel.displayQuery(query, true);
+                viewModel.displayQuery(query);
             }
 
             @Override
@@ -413,7 +411,6 @@ public class MainActivity extends CommonActivity
                         getSupportFragmentManager(),
                         thisAction.getQuery(),
                         null,
-                        thisAction.isRawQuery(),
                         true
                 );
             }
@@ -868,16 +865,9 @@ public class MainActivity extends CommonActivity
                     String query = intent.getStringExtra(AppIntent.EXTRA_QUERY_STRING);
                     if (query == null) return;
                     String searchName = intent.getStringExtra(AppIntent.EXTRA_SEARCH_NAME);
-                    boolean isRawQuery = intent.getBooleanExtra(AppIntent.EXTRA_IS_RAW_QUERY, false);
-                    boolean forceHideRefineButton = intent.getBooleanExtra(
-                            AppIntent.EXTRA_QUERY_FORCE_HIDE_REFINE_BUTTON,
-                            false
-                    );
                     DisplayManager.displayQuery(
                             getSupportFragmentManager(),
                             new DisplayManager.DisplayQueryArgs(query)
-                                    .setRawQuery(isRawQuery)
-                                    .setForceHideRefineButton(forceHideRefineButton)
                                     .setSearchName(searchName)
                     );
                     break;

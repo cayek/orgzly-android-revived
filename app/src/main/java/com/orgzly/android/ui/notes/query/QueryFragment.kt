@@ -7,7 +7,6 @@ import android.util.Log
 import android.view.View
 import android.widget.Toast
 import androidx.lifecycle.ViewModelProvider
-import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.orgzly.R
@@ -182,24 +181,12 @@ abstract class QueryFragment :
         listener?.onNoteNewRequestWithTemplate(result.notePlace, template)
     }
 
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
-        viewModel.state.collectWithLifecycle { state ->
-            view.findViewById<MaterialToolbar?>(R.id.top_toolbar)?.let { topToolbar ->
-                topToolbar.menu.findItem(R.id.refine_search)?.isVisible =
-                    state.isForcingHideRefineButton
-            }
-        }
-    }
-
     companion object {
         private val TAG = QueryFragment::class.java.name
 
         const val ARG_QUERY = "query"
-        const val ARG_IS_RAW_QUERY = "is_raw_query"
         const val ARG_QUERY_NAME = "query_name"
 
-        const val ARG_FORCE_HIDE_REFINE_BUTTON = "show_refine_button"
         fun getDrawerItemId(query: String?): String {
             return "$TAG $query"
         }

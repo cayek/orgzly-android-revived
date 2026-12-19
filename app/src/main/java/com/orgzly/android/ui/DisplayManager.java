@@ -23,7 +23,6 @@ import com.orgzly.android.ui.note.NoteFragment;
 import com.orgzly.android.ui.notes.book.BookFragment;
 import com.orgzly.android.ui.notes.book.BookPrefaceFragment;
 import com.orgzly.android.ui.notes.query.agenda.AgendaFragment;
-import com.orgzly.android.ui.notes.query.enter.EnterSearchFragment;
 import com.orgzly.android.ui.notes.query.search.SearchFragment;
 import com.orgzly.android.ui.savedsearch.SavedSearchFragment;
 import com.orgzly.android.ui.savedsearches.SavedSearchesFragment;
@@ -207,30 +206,18 @@ public class DisplayManager {
                 true);
     }
 
-    public static void displayEnterSearch(FragmentManager fragmentManager) {
-        Fragment fragment = EnterSearchFragment.getInstance();
-
-        replaceFragment(
-                fragmentManager,
-                R.id.single_pane_container,
-                fragment,
-                EnterSearchFragment.getFRAGMENT_TAG(),
-                true);
-    }
-
     public static void displayQuery(FragmentManager fragmentManager, @NonNull String queryString) {
-        displayQuery(fragmentManager, queryString, null, false, true);
+        displayQuery(fragmentManager, queryString, null, true);
     }
 
     /**
      * @deprecated Use displayQuery(FragmentManager, DisplayQueryArgs)
      */
-    public static void displayQuery(FragmentManager fragmentManager, @NonNull String queryString, @Nullable String searchName, boolean isRawQuery, boolean addToBackStack) {
+    public static void displayQuery(FragmentManager fragmentManager, @NonNull String queryString, @Nullable String searchName, boolean addToBackStack) {
         displayQuery(
                 fragmentManager,
                 new DisplayQueryArgs(queryString)
                         .setSearchName(searchName)
-                        .setRawQuery(isRawQuery)
                         .setAddToBackStack(addToBackStack)
         );
     }
@@ -255,17 +242,13 @@ public class DisplayManager {
         if (query.getOptions().getAgendaDays() > 0) {
             fragment = AgendaFragment.getInstance(
                     args.queryString,
-                    args.searchName,
-                    args.isRawQuery,
-                    args.forceHideRefineButton);
+                    args.searchName);
             tag = AgendaFragment.FRAGMENT_TAG;
 
         } else {
             fragment = SearchFragment.getInstance(
                     args.queryString,
-                    args.searchName,
-                    args.isRawQuery,
-                    args.forceHideRefineButton);
+                    args.searchName);
             tag = SearchFragment.FRAGMENT_TAG;
         }
 
@@ -345,9 +328,7 @@ public class DisplayManager {
     public static class DisplayQueryArgs {
         private String queryString;
         private String searchName = null;
-        private boolean isRawQuery = false;
         private boolean addToBackStack = true;
-        private boolean forceHideRefineButton = false;
 
         public DisplayQueryArgs(@NonNull String queryString) {
             this.queryString = queryString;
@@ -363,18 +344,8 @@ public class DisplayManager {
             return this;
         }
 
-        public DisplayQueryArgs setRawQuery(boolean rawQuery) {
-            isRawQuery = rawQuery;
-            return this;
-        }
-
         public DisplayQueryArgs setAddToBackStack(boolean addToBackStack) {
             this.addToBackStack = addToBackStack;
-            return this;
-        }
-
-        public DisplayQueryArgs setForceHideRefineButton(boolean forceHideRefineButton) {
-            this.forceHideRefineButton = forceHideRefineButton;
             return this;
         }
     }

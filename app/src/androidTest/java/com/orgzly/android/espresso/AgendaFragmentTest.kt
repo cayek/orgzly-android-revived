@@ -7,14 +7,9 @@ import android.widget.DatePicker
 import android.widget.TextView
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
-import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performImeAction
-import androidx.compose.ui.test.performTextReplacement
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ActivityScenario.ActivityAction
 import androidx.test.espresso.Espresso
-import androidx.test.espresso.Espresso.closeSoftKeyboard
 import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.action.ViewActions
 import androidx.test.espresso.action.ViewActions.click
@@ -116,22 +111,10 @@ class AgendaFragmentTest : OrgzlyTest() {
     fun testWithNoBook() {
         scenario = ActivityScenario.launch<MainActivity?>(MainActivity::class.java)
 
-        mainActivityComposeRule.waitForIdle()
-        onView(withId(R.id.search_button)).perform(click())
-        mainActivityComposeRule.waitForIdle()
-        mainActivityComposeRule
-            .onNodeWithTag("search_widget_search_field")
-            .apply {
-                performTextReplacement(".it.done (s.7d or d.7d) ad.7")
-                performImeAction()
-            }
-        mainActivityComposeRule.waitForIdle()
+        EspressoUtils.searchForTextCloseKeyboard(".it.done (s.7d or d.7d) ad.7")
         checkAgendaItemCount(7)
 
-        closeSoftKeyboard()
-        SystemClock.sleep(1000)
-
-        searchInFragment(".it.done (s.7d or d.7d) ad.3")
+        EspressoUtils.searchForTextCloseKeyboard(".it.done (s.7d or d.7d) ad.3")
         checkAgendaItemCount(3)
     }
 
@@ -544,20 +527,5 @@ class AgendaFragmentTest : OrgzlyTest() {
         EspressoUtils.searchForTextCloseKeyboard("ad.1")
         // Today
         checkAgendaItemCount(1)
-    }
-
-    private fun searchInFragment(query: String) {
-        mainActivityComposeRule.waitForIdle()
-        mainActivityComposeRule
-            .onNodeWithTag("search_filter_refine_search")
-            .performClick()
-        mainActivityComposeRule.waitForIdle()
-        mainActivityComposeRule
-            .onNodeWithTag("search_widget_search_field")
-            .apply {
-                performTextReplacement(query)
-                performImeAction()
-            }
-        mainActivityComposeRule.waitForIdle()
     }
 }

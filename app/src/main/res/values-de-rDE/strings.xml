@@ -508,4 +508,6 @@
     <string name="logs">Protokolle</string>
     <string name="share">Teilen</string>
     <string name="refresh_data">Aktualisieren</string>
+    <string name="search_does_not_exist_anymore">Diese Suchanfrage existiert nicht mehr.</string>
+    <string name="filter_name_already_exists">Gleichnamige Suche existiert bereits</string>
 </resources>

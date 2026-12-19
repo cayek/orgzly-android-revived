@@ -16,7 +16,6 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import android.widget.ArrayAdapter
 import android.widget.MultiAutoCompleteTextView
-import androidx.appcompat.widget.SearchView
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.orgzly.BuildConfig
 import com.orgzly.R
@@ -27,12 +26,7 @@ import com.orgzly.android.db.NotesClipboard
 import com.orgzly.android.db.entity.Book
 import com.orgzly.android.db.entity.NoteView
 import com.orgzly.android.prefs.AppPreferences
-import com.orgzly.android.query.Condition
 import com.orgzly.org.utils.LogDone
-import com.orgzly.android.query.Query
-import com.orgzly.android.query.SimpleFilter
-import com.orgzly.android.query.user.InternalQueryBuilder
-import com.orgzly.android.query.user.SimpleFilterMapper
 import com.orgzly.android.sync.SyncRunner
 import com.orgzly.android.ui.CommonActivity
 import com.orgzly.android.ui.DisplayManager
@@ -96,8 +90,6 @@ class BookFragment :
 
     override lateinit var viewModel: BookViewModel
 
-    @Inject lateinit var simpleFilterMapper: SimpleFilterMapper
-    @Inject lateinit var queryBuilder: InternalQueryBuilder
 
     private var hideButtonJob: Job? = null
 
@@ -767,49 +759,7 @@ class BookFragment :
                 true
             }
 
-            val isAdvanced = AppPreferences.isDefaultToAdvancedQueryEnabled(requireContext())
-            val activity = requireActivity()
-            activity.setupSearchView(menu)
-            val searchItem = menu.findItem(R.id.search_view)
-            val searchView = searchItem.actionView as SearchView
-
-            searchView.setOnSearchClickListener {
-                searchView.layoutParams.width = ViewGroup.LayoutParams.MATCH_PARENT
-                if (isAdvanced) {
-                    val query = queryBuilder.build(Query(Condition.InBook(currentBook?.name ?: "")))
-                    searchView.setQuery("$query ", false)
-                }
-            }
-
-            searchView.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
-                override fun onQueryTextChange(str: String?): Boolean {
-                    return false
-                }
-
-                override fun onQueryTextSubmit(str: String): Boolean {
-                    // Close search
-                    searchItem.collapseActionView()
-                    DisplayManager.displayQuery(
-                        activity.supportFragmentManager,
-                        when (isAdvanced) {
-                            true -> str
-                            else -> queryBuilder.build(
-                                simpleFilterMapper.toQuery(
-                                    str,
-                                    SimpleFilter(
-                                        books = setOfNotNull(currentBook?.name)
-                                    )
-                                )
-                            )
-                        },
-                        null,
-                        true,
-                        true
-                    )
-
-                    return true
-                }
-            })
+            requireActivity().setupSearchView(menu)
 
             setOnClickListener {
                 scrollToPosition(0)

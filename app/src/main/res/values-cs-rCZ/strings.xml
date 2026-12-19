@@ -529,4 +529,6 @@
     <string name="logs">Logy</string>
     <string name="share">Sdílet</string>
     <string name="refresh_data">Obnovit</string>
+    <string name="search_does_not_exist_anymore">Toto hledání již neexistuje.</string>
+    <string name="filter_name_already_exists">Hledání se stejným názvem již existuje</string>
 </resources>

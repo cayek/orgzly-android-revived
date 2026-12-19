@@ -496,4 +496,6 @@
     <string name="logs">Logs</string>
     <string name="share">Share</string>
     <string name="refresh_data">Refresh</string>
+    <string name="search_does_not_exist_anymore">検索結果はすでに存在しません。</string>
+    <string name="filter_name_already_exists">既に存在する同じ名前を検索する</string>
 </resources>

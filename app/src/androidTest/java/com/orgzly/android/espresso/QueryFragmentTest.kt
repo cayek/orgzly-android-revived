@@ -7,10 +7,6 @@ import android.widget.DatePicker
 import android.widget.TextView
 import android.widget.TimePicker
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
-import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performImeAction
-import androidx.compose.ui.test.performTextReplacement
 import androidx.test.core.app.ActivityScenario
 import androidx.test.espresso.Espresso
 import androidx.test.espresso.Espresso.onView
@@ -162,7 +158,7 @@ class QueryFragmentTest : OrgzlyTest() {
         EspressoUtils.onNotesInSearch()
             .check(ViewAssertions.matches(EspressoUtils.recyclerViewItemCount(2)))
 
-        searchInFragment("another")
+        EspressoUtils.searchForTextCloseKeyboard("another")
 
         SystemClock.sleep(1000)
 
@@ -675,20 +671,5 @@ class QueryFragmentTest : OrgzlyTest() {
                 ViewMatchers.withText("My Search")
             )
         ).check(ViewAssertions.matches(ViewMatchers.isDisplayed()))
-    }
-
-    private fun searchInFragment(query: String) {
-        mainActivityComposeRule.waitForIdle()
-        mainActivityComposeRule
-            .onNodeWithTag("search_filter_refine_search")
-            .performClick()
-        mainActivityComposeRule.waitForIdle()
-        mainActivityComposeRule
-            .onNodeWithTag("search_widget_search_field")
-            .apply {
-                performTextReplacement(query)
-                performImeAction()
-            }
-        mainActivityComposeRule.waitForIdle()
     }
 }

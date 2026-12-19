@@ -628,4 +628,6 @@
     <string name="create_org_links_from_shared_links">Создание оргссылок из общих ссылок</string>
     <string name="widen_view">Широкий вид</string>
     <string name="narrow">Сжать в поддерево</string>
+    <string name="search_does_not_exist_anymore">Этот запрос больше не существует.</string>
+    <string name="filter_name_already_exists">Поиск с тем же именем уже существует</string>
 </resources>

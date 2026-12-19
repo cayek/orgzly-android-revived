@@ -8,13 +8,8 @@ import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import androidx.activity.OnBackPressedCallback
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.runtime.getValue
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.viewinterop.AndroidView
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.orgzly.BuildConfig
@@ -22,21 +17,17 @@ import com.orgzly.R
 import com.orgzly.android.App
 import com.orgzly.android.prefs.AppPreferences
 import com.orgzly.android.sync.SyncRunner
-import com.orgzly.android.ui.DisplayManager
 import com.orgzly.android.ui.OnViewHolderClickListener
 import com.orgzly.android.ui.SelectableItemAdapter
-import com.orgzly.android.ui.compose.base.createFragmentComposeView
+import com.orgzly.android.ui.main.setupSearchView
 import com.orgzly.android.ui.notes.ItemGestureDetector
 import com.orgzly.android.ui.notes.NoteItemViewHolder
 import com.orgzly.android.ui.notes.NotePopup
-import com.orgzly.android.ui.notes.query.QueryEvent
 import com.orgzly.android.ui.notes.query.QueryFragment
 import com.orgzly.android.ui.notes.query.QueryViewModel
 import com.orgzly.android.ui.notes.query.QueryViewModel.Companion.APP_BAR_DEFAULT_MODE
 import com.orgzly.android.ui.notes.query.QueryViewModel.Companion.APP_BAR_SELECTION_MODE
 import com.orgzly.android.ui.notes.query.QueryViewModelFactory
-import com.orgzly.android.ui.notes.query.QueryViewModelOwner
-import com.orgzly.android.ui.notes.query.SearchFilterScaffold
 import com.orgzly.android.ui.settings.SettingsActivity
 import com.orgzly.android.ui.stickyheaders.StickyHeadersLinearLayoutManager
 import com.orgzly.android.ui.util.ActivityUtils
@@ -44,7 +35,6 @@ import com.orgzly.android.ui.util.setDecorFitsSystemWindowsForBottomToolbar
 import com.orgzly.android.ui.util.setup
 import com.orgzly.android.util.LogUtils
 import com.orgzly.databinding.FragmentQueryAgendaBinding
-import kotlin.getValue
 import org.joda.time.DateTime
 
 
@@ -61,11 +51,7 @@ class AgendaFragment : QueryFragment(), OnViewHolderClickListener<AgendaItem> {
     override val viewModel: QueryViewModel  by viewModels {
         QueryViewModelFactory.provideFactory(
             viewModelFactory,
-            requireArguments().getString(ARG_QUERY) ?: "",
-            requireArguments().getBoolean(ARG_IS_RAW_QUERY, false),
-            requireArguments().getBoolean(ARG_FORCE_HIDE_REFINE_BUTTON, false),
-            QueryViewModelOwner.AGENDA,
-            requireContext()
+            requireArguments().getString(ARG_QUERY) ?: ""
         )
     }
 
@@ -108,23 +94,7 @@ class AgendaFragment : QueryFragment(), OnViewHolderClickListener<AgendaItem> {
 
         binding = FragmentQueryAgendaBinding.inflate(inflater, container, false)
 
-        return createFragmentComposeView {
-            val state by viewModel.state.collectAsStateWithLifecycle()
-
-            SearchFilterScaffold(
-                state,
-                viewModel.events,
-                viewModel.searchTextField,
-                viewModel::swapQueryMode,
-                viewModel::updateFilter,
-                viewModel::commitFilter,
-            ) {
-                AndroidView(
-                    factory = { binding.root },
-                    Modifier.fillMaxSize()
-                )
-            }
-        }
+        return binding.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -235,19 +205,6 @@ class AgendaFragment : QueryFragment(), OnViewHolderClickListener<AgendaItem> {
         viewModel.state.collectWithLifecycle { state ->
             binding.topToolbar.subtitle = state.query
         }
-
-        viewModel.events.collectWithLifecycle { event ->
-            when (event) {
-                is QueryEvent.ChangeQueryView -> DisplayManager.displayQuery(
-                    requireActivity().supportFragmentManager,
-                    event.query,
-                    currentQueryName,
-                    true,
-                    false
-                )
-                else -> {}
-            }
-        }
     }
 
     override fun onAttach(context: Context) {
@@ -324,8 +281,6 @@ class AgendaFragment : QueryFragment(), OnViewHolderClickListener<AgendaItem> {
                 sharedMainActivityViewModel.openDrawer()
             }
 
-            menu.findItem(R.id.refine_search)?.isVisible = viewModel.state.value.isForcingHideRefineButton
-
             setOnMenuItemClickListener { menuItem ->
                 when (menuItem.itemId) {
                     R.id.calendar_view_agenda -> {
@@ -363,19 +318,18 @@ class AgendaFragment : QueryFragment(), OnViewHolderClickListener<AgendaItem> {
                     R.id.keep_screen_on -> {
                         dialog = ActivityUtils.keepScreenOnToggle(activity, menuItem)
                     }
-
-                    R.id.refine_search -> {
-                        viewModel.showRefineSearchButton()
-                    }
                 }
                 true
             }
+
+            requireActivity().setupSearchView(menu)
 
             setOnClickListener {
                 binding.topToolbar.menu.findItem(R.id.search_view)?.expandActionView()
             }
 
             title = currentQueryName ?: getString(R.string.agenda)
+            subtitle = currentQuery
         }
     }
 
@@ -601,25 +555,21 @@ class AgendaFragment : QueryFragment(), OnViewHolderClickListener<AgendaItem> {
 
         @JvmStatic
         fun getInstance(query: String): AgendaFragment {
-            return getInstance(query, null, false)
+            return getInstance(query, null)
         }
 
         @JvmStatic
         fun getInstance(
             query: String,
             queryName: String? = null,
-            isRawQuery: Boolean = false,
-            forceHideRefineButton: Boolean = false,
         ): AgendaFragment {
             val fragment = AgendaFragment()
 
             val args = Bundle()
             args.putString(ARG_QUERY, query)
-            args.putBoolean(ARG_IS_RAW_QUERY, isRawQuery)
             if (queryName != null) {
                 args.putString(ARG_QUERY_NAME, queryName)
             }
-            args.putBoolean(ARG_FORCE_HIDE_REFINE_BUTTON, forceHideRefineButton)
             fragment.arguments = args
 
             return fragment

@@ -509,4 +509,6 @@
     <string name="logs">Logs</string>
     <string name="share">Share</string>
     <string name="refresh_data">Refresh</string>
+    <string name="search_does_not_exist_anymore">Esta pesquisa não existe mais.</string>
+    <string name="filter_name_already_exists">Busca com o mesmo nome já existe</string>
 </resources>

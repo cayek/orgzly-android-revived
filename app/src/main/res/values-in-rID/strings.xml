@@ -496,4 +496,6 @@
     <string name="logs">Logs</string>
     <string name="share">Share</string>
     <string name="refresh_data">Refresh</string>
+    <string name="search_does_not_exist_anymore">Pecarian ini tidak ada lagi.</string>
+    <string name="filter_name_already_exists">Pencarian dengan nama yang sama sudah ada</string>
 </resources>
