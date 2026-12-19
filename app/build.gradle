@@ -15,8 +15,8 @@ android {
         targetSdkVersion 36
         versionCode 299
         versionName "1.26.0"
-        applicationId = "com.orgzlyrevived"
-        resValue "string", "application_id", "com.orgzlyrevived"
+        applicationId = "com.orgzlyrevived.kc"
+        resValue "string", "application_id", "com.orgzlyrevived.kc"
 
         testInstrumentationRunner "com.orgzly.android.OrgzlyTestRunner"
 
@@ -47,6 +47,18 @@ android {
         }
     }
 
+    signingConfigs {
+        // Configured in app.properties, which is not committed
+        if (gradle.ext.appProperties.getProperty("signing.store_file")) {
+            release {
+                storeFile = file(gradle.ext.appProperties.getProperty("signing.store_file"))
+                storePassword = gradle.ext.appProperties.getProperty("signing.password")
+                keyAlias = gradle.ext.appProperties.getProperty("signing.key_alias")
+                keyPassword = gradle.ext.appProperties.getProperty("signing.password")
+            }
+        }
+    }
+
     buildTypes {
         release {
             shrinkResources = true
@@ -58,7 +70,7 @@ android {
 
             buildConfigField "String", "GIT_COMMIT", "\"${getCheckedOutGitCommitHash()}\""
 
-            // signingConfig signingConfigs.debug
+            signingConfig = signingConfigs.findByName("release")
         }
 
         debug {
