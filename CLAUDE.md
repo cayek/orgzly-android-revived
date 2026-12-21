@@ -9,5 +9,6 @@ To ship a new version:
 2. `ANDROID_HOME=$HOME/Android/Sdk ./gradlew assembleFdroidRelease`
 3. Copy `app/build/outputs/apk/fdroid/release/app-fdroid-release.apk` to
    `orgzly-apk/orgzly-kc-<versionName>-<versionCode>.apk`.
+4. Add the user-visible changes to `FORK-CHANGELOG.md` under the new version code.
 
 Keep `orgzly-apk/.stfolder`: Syncthing needs it.
