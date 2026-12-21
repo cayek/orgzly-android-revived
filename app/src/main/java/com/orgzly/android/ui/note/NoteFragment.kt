@@ -271,10 +271,39 @@ class NoteFragment : CommonFragment(), View.OnClickListener, TimestampDialogFrag
 
     // Show/hide "insert timestamp" button
     override fun onEditMode() {
-        binding.topToolbar.menu.findItem(R.id.insert_inline_timestamp).isVisible = true
+        binding.topToolbar.menu.findItem(R.id.insert_inline_timestamp)?.isVisible = true
+        updateContentEditModeMenuItem(binding.topToolbar.menu)
     }
     override fun onViewMode() {
-        binding.topToolbar.menu.findItem(R.id.insert_inline_timestamp).isVisible = false
+        binding.topToolbar.menu.findItem(R.id.insert_inline_timestamp)?.isVisible = false
+        updateContentEditModeMenuItem(binding.topToolbar.menu)
+    }
+
+    /* View/Edit button reflects the content's current mode. */
+    private fun updateContentEditModeMenuItem(menu: Menu) {
+        menu.findItem(R.id.toggle_content_edit_mode)?.let { item ->
+            if (binding.content.isBeingEdited()) {
+                item.setIcon(R.drawable.ic_visibility)
+                item.setTitle(R.string.view_mode)
+            } else {
+                item.setIcon(R.drawable.ic_edit)
+                item.setTitle(R.string.edit_mode)
+            }
+        }
+    }
+
+    private fun toggleContentEditMode() {
+        if (binding.content.isBeingEdited()) {
+            KeyboardUtils.closeSoftKeyboard(activity)
+            binding.content.exitEditMode()
+
+        } else {
+            if (isNoteContentFolded()) {
+                setContentFoldState(false)
+                AppPreferences.isNoteContentFolded(context, false)
+            }
+            binding.content.toEditMode(binding.content.getSourceText()?.length ?: 0)
+        }
     }
 
     private fun topToolbarToViewMode() {
@@ -297,6 +326,8 @@ class NoteFragment : CommonFragment(), View.OnClickListener, TimestampDialogFrag
                     sharedMainActivityViewModel.openDrawer()
                 }
             }
+
+            updateContentEditModeMenuItem(menu)
 
             if (viewModel.notePayload == null) {
                 removeMenuItemsForNoData(menu)
@@ -336,12 +367,17 @@ class NoteFragment : CommonFragment(), View.OnClickListener, TimestampDialogFrag
         menu.removeItem(R.id.metadata)
         menu.removeItem(R.id.delete)
         menu.removeItem(R.id.share)
+        menu.removeItem(R.id.toggle_content_edit_mode)
     }
 
     private fun handleActionItemClick(menuItem: MenuItem): Boolean {
         when (menuItem.itemId) {
             R.id.done -> {
                 userSave()
+            }
+
+            R.id.toggle_content_edit_mode -> {
+                toggleContentEditMode()
             }
 
             R.id.clock_in -> {

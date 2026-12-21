@@ -564,6 +564,12 @@
     <string name="styled_text_with_marks_title">Styled text with marks</string>
     <string name="styled_text_with_marks_summary">Keep marks displayed (e.g. *bold*)</string>
 
+    <string name="render_math_title">Render math formulas</string>
+    <string name="render_math_summary">Display LaTeX formulas such as $x^2$ or \\[ \\int f \\] as rendered math</string>
+
+    <string name="view_mode">View</string>
+    <string name="edit_mode">Edit</string>
+
     <string name="no_such_link_target">No note or book found with the “%1$s” property set to “%2$s”</string>
     <string name="error_multiple_notes_with_matching_property_value">Found multiple notes with the “%1$s” property set to “%2$s”</string>
 

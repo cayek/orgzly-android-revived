@@ -69,6 +69,33 @@ object OrgFormatter {
 
     private const val FLAGS = Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
 
+    /*
+     * LaTeX math fragments, as recognized by org-mode. Alternatives are tried in order at
+     * each position, so $$..$$ wins over $..$.
+     */
+    private const val MATH_ENVS = "equation|align|alignat|gather|multline|eqnarray|math|displaymath"
+
+    private val MATH_PATTERN = Pattern.compile(
+            // 1, 2, 3: \begin{env}..\end{env}
+            """(?<!\\)\\begin\{($MATH_ENVS)(\*?)\}(.+?)\\end\{\1\2\}""" +
+            // 4: \[..\]
+            """|(?<!\\)\\\[(.+?)(?<!\\)\\\]""" +
+            // 5: $$..$$
+            """|(?<![\\$])\$\$(.+?)(?<!\\)\$\$""" +
+            // 6: \(..\)
+            """|(?<!\\)\\\((.+?)(?<!\\)\\\)""" +
+            // 7: $..$ (org rules: no whitespace inside the delimiters, closing $ followed by
+            // whitespace, punctuation, an emphasis marker or end, so that "$5 and $10" is not math)
+            """|(?<![\\$])\$([^\s$.,;?'"\\]|[^\s$.,;?'"][^$\n]*?[^\s$.,;\\])\$(?=[\s\-.,?;:'")\]}*/_=~+]|$)""",
+            Pattern.DOTALL)
+
+    private val MATH_ENVS_KEPT = setOf("align", "alignat", "gather", "multline", "eqnarray")
+
+    /* Regions where math is not looked for: source and example blocks. */
+    private val NO_MATH_BLOCK_PATTERN = Pattern.compile(
+            """^[ \t]*#\+begin_(src|example|export)\b.*?^[ \t]*#\+end_\1\b""",
+            Pattern.CASE_INSENSITIVE or Pattern.MULTILINE or Pattern.DOTALL)
+
     data class MatchLink(
         val all: MatchGroup,
         val url: MatchGroup,
@@ -87,14 +114,16 @@ object OrgFormatter {
             val withMarks: Boolean = false,
             val foldDrawers: Boolean = true,
             val linkify: Boolean = true,
-            val parseCheckboxes: Boolean = true) {
+            val parseCheckboxes: Boolean = true,
+            val renderMath: Boolean = true) {
 
         constructor(context: Context?, linkify: Boolean, parseCheckboxes: Boolean): this(
                 context != null && AppPreferences.styleText(context),
                 context != null && AppPreferences.styledTextWithMarks(context),
                 context != null && AppPreferences.drawersFolded(context),
                 linkify,
-                parseCheckboxes)
+                parseCheckboxes,
+                context != null && AppPreferences.renderMath(context))
     }
 
     @JvmStatic
@@ -111,6 +140,11 @@ object OrgFormatter {
         /* Must be first, since checkboxes need to know their position in str. */
         if (config.parseCheckboxes) {
             parseCheckboxes(ssb)
+        }
+
+        /* Before links and markup, which must leave math alone. */
+        if (config.renderMath) {
+            parseMath(ssb)
         }
 
         ssb = parseLinks(config, ssb)
@@ -133,6 +167,11 @@ object OrgFormatter {
                 val spans = mutableListOf<Any>()
 
                 val matchLink = getLinkFromGroups(match.groups)
+
+                // Leave math alone
+                if (overlapsMath(ssb, matchLink.all.range.first, matchLink.all.range.last + 1)) {
+                    return@forEach
+                }
 
                 createSpanForLink(config, matchLink)?.let { span ->
                     spans.add(span)
@@ -289,14 +328,20 @@ object OrgFormatter {
                     spans.add(newSpan(it))
                 }
 
-                // Content only, without markers
-                val content = str.substring(found, str.length - found)
+                // Content only, without markers.
+                // Keep math spans in it, so formulas inside emphasis are still rendered.
+                val content = if (hasMath(ssb, start, end)) {
+                    ssb.subSequence(start + found, end - found)
+                } else {
+                    str.substring(found, str.length - found)
+                }
 
                 spanRegions.add(SpanRegion(start, end, content, spans))
             }
         }
 
-        val m = MARKUP_PATTERN.matcher(ssb)
+        // Markup can enclose math, but must not start or end inside it
+        val m = MARKUP_PATTERN.matcher(maskMath(ssb))
 
         while (m.find()) {
             // if (BuildConfig.LOG_DEBUG) LogUtils.d(TAG, "Matched", ssb.toString(), MARKUP_PATTERN, m.groupCount(), m.group(), m.start(), m.end())
@@ -304,6 +349,112 @@ object OrgFormatter {
         }
 
         return buildFromRegions(ssb, spanRegions)
+    }
+
+    /**
+     * Find LaTeX math fragments and mark them with [MathSpan]s.
+     * The text itself is not changed.
+     */
+    private fun parseMath(ssb: SpannableStringBuilder) {
+        if (ssb.indexOf('$') == -1 && ssb.indexOf('\\') == -1) {
+            return
+        }
+
+        val excluded = noMathRanges(ssb)
+
+        val m = MATH_PATTERN.matcher(ssb)
+
+        while (m.find()) {
+            val start = m.start()
+            val end = m.end()
+
+            if (excluded.any { start < it.last + 1 && it.first < end }) {
+                continue
+            }
+
+            val span = when {
+                m.group(1) != null -> {
+                    val env = m.group(1)!!
+                    if (env in MATH_ENVS_KEPT) {
+                        MathSpan(m.group().trim(), true)
+                    } else {
+                        MathSpan(m.group(3)!!.trim(), env != "math")
+                    }
+                }
+                m.group(4) != null -> MathSpan(m.group(4)!!.trim(), true)
+                m.group(5) != null -> MathSpan(m.group(5)!!.trim(), true)
+                m.group(6) != null -> MathSpan(m.group(6)!!.trim(), false)
+                m.group(7) != null -> MathSpan(m.group(7)!!.trim(), false)
+                else -> null
+            }
+
+            if (span != null && span.latex.isNotBlank()) {
+                ssb.setSpan(span, start, end, FLAGS)
+            }
+        }
+    }
+
+    /**
+     * Ranges where math is not rendered: source and example blocks, bracket links,
+     * verbatim and code.
+     */
+    private fun noMathRanges(str: CharSequence): List<IntRange> {
+        val ranges = mutableListOf<IntRange>()
+
+        LINK_REGEX.findAll(str).forEach { match ->
+            match.groups[2]?.let { ranges.add(it.range) }
+        }
+
+        NO_MATH_BLOCK_PATTERN.matcher(str).let { m ->
+            while (m.find()) {
+                ranges.add(m.start() until m.end())
+            }
+        }
+
+        MARKUP_PATTERN.matcher(str).let { m ->
+            while (m.find()) {
+                val marker = m.group(2)
+                if (marker == "=" || marker == "~") {
+                    ranges.add(m.start(1) until m.end(1))
+                }
+            }
+        }
+
+        return ranges
+    }
+
+    private fun hasMath(spanned: Spanned, start: Int, end: Int): Boolean {
+        return spanned.getSpans(start, end, MathSpan::class.java).isNotEmpty()
+    }
+
+    private fun overlapsMath(spanned: Spanned, start: Int, end: Int): Boolean {
+        return spanned.getSpans(start, end, MathSpan::class.java).any { span ->
+            spanned.getSpanStart(span) < end && start < spanned.getSpanEnd(span)
+        }
+    }
+
+    /**
+     * Same text, with math fragments replaced by neutral characters, so that markup
+     * characters in formulas are not taken as emphasis.
+     */
+    private fun maskMath(ssb: SpannableStringBuilder): CharSequence {
+        val spans = ssb.getSpans(0, ssb.length, MathSpan::class.java)
+
+        if (spans.isEmpty()) {
+            return ssb
+        }
+
+        val chars = ssb.toString().toCharArray()
+
+        spans.forEach { span ->
+            for (i in ssb.getSpanStart(span) until ssb.getSpanEnd(span)) {
+                if (chars[i] != '\n') {
+                    chars[i] = 'x'
+                }
+            }
+        }
+
+        return String(chars)
     }
 
     /**

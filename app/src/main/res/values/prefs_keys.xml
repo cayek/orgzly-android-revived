@@ -70,6 +70,9 @@
     <string name="pref_key_styled_text_with_marks" translatable="false">pref_key_styled_text_with_marks</string>
     <bool name="pref_default_styled_text_with_marks" translatable="false">false</bool>
 
+    <string name="pref_key_render_math" translatable="false">pref_key_render_math</string>
+    <bool name="pref_default_render_math" translatable="false">true</bool>
+
     <!-- Folding in search -->
     <string name="pref_key_is_search_foldable" translatable="false">pref_key_is_search_foldable</string>
     <bool name="pref_default_is_search_foldable" translatable="false">false</bool>

@@ -18,6 +18,7 @@ import com.orgzly.BuildConfig
 import com.orgzly.R
 import com.orgzly.android.prefs.AppPreferences
 import com.orgzly.android.ui.ImageLoader
+import com.orgzly.android.ui.MathRenderer
 import com.orgzly.android.ui.main.MainActivity
 import com.orgzly.android.ui.util.styledAttributes
 import com.orgzly.android.ui.views.style.CheckboxSpan
@@ -202,6 +203,19 @@ class RichText(context: Context, attrs: AttributeSet?) :
         listeners.onModeChange?.onEditMode()
     }
 
+    /**
+     * Leave edit mode and display the parsed source.
+     */
+    fun exitEditMode() {
+        if (richTextEdit.hasFocus()) {
+            richTextEdit.clearFocus() // Switches to view mode, see focus listener
+        }
+
+        if (richTextEdit.isVisible) {
+            toViewMode(true)
+        }
+    }
+
     private fun toViewMode(reparseSource: Boolean = false) {
         if (BuildConfig.LOG_DEBUG) LogUtils.d(TAG, "reparseSource:$reparseSource")
 
@@ -220,6 +234,8 @@ class RichText(context: Context, attrs: AttributeSet?) :
         if (source != null) {
             val parsed = OrgFormatter.parse(
                 source, context, attributes.linkify, attributes.parseCheckboxes)
+
+            MathRenderer.render(richTextView, parsed)
 
             richTextView.setText(parsed, TextView.BufferType.SPANNABLE)
 

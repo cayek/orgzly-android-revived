@@ -11,6 +11,12 @@
         app:showAsAction="always" />
 
     <item
+        android:id="@+id/toggle_content_edit_mode"
+        android:title="@string/edit_mode"
+        android:icon="@drawable/ic_edit"
+        app:showAsAction="ifRoom" />
+
+    <item
         android:id="@+id/insert_inline_timestamp"
         android:title="@string/insert_timestamp"
         android:icon="@drawable/ic_today"

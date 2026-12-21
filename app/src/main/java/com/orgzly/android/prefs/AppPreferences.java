@@ -218,6 +218,12 @@ public class AppPreferences {
                 context.getResources().getBoolean(R.bool.pref_default_styled_text_with_marks));
     }
 
+    public static boolean renderMath(Context context) {
+        return getDefaultSharedPreferences(context).getBoolean(
+                context.getResources().getString(R.string.pref_key_render_math),
+                context.getResources().getBoolean(R.bool.pref_default_render_math));
+    }
+
     public static void styledTextWithMarks(Context context, boolean value) {
         String key = context.getResources().getString(R.string.pref_key_styled_text_with_marks);
         getDefaultSharedPreferences(context).edit().putBoolean(key, value).apply();

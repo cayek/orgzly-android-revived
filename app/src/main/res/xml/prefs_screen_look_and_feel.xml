@@ -73,6 +73,12 @@
             android:defaultValue="@bool/pref_default_styled_text_with_marks"/>
 
         <SwitchPreference
+            android:key="@string/pref_key_render_math"
+            android:title="@string/render_math_title"
+            android:summary="@string/render_math_summary"
+            android:defaultValue="@bool/pref_default_render_math"/>
+
+        <SwitchPreference
             android:key="@string/pref_key_highlight_edited_rich_text"
             android:title="@string/highlight_rich_text_being_edited"
             android:defaultValue="@bool/pref_default_highlight_edited_rich_text" />
